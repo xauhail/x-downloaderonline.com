@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090B" />
+  <circle cx="1020" cy="120" r="220" fill="#0284C7" fill-opacity="0.18" />
+  <circle cx="180" cy="520" r="180" fill="#0284C7" fill-opacity="0.12" />
+  <rect x="88" y="88" width="68" height="68" rx="18" fill="#18181B" stroke="#27272A" stroke-width="2" />
+  <path d="M108 106L119 121L107 136H112L122 124L131 136H138L126 120L137 106H132L123 117L115 106H108Z" fill="#FFFFFF" />
+  <circle cx="142" cy="142" r="7" fill="#0284C7" />
+  <text x="176" y="132" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="700">XDownloader Online</text>
+  <text x="88" y="260" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="56" font-weight="800">Save X (Twitter) Videos,</text>
+  <text x="88" y="330" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="56" font-weight="800">GIFs &amp; Photos in 1080p HD</text>
+  <text x="88" y="405" fill="#94A3B8" font-family="Inter, sans-serif" font-size="26">No Watermark • Free Browser Tool • iPhone, Android, Mac &amp; PC</text>
+  <rect x="88" y="468" width="210" height="52" rx="12" fill="#0284C7" />
+  <text x="193" y="502" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="20" font-weight="700">1080p HD MP4</text>
+  <rect x="318" y="468" width="180" height="52" rx="12" fill="#18181B" stroke="#27272A" stroke-width="2" />
+  <text x="408" y="502" text-anchor="middle" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="20" font-weight="600">GIF &amp; 4K JPG</text>
+  <rect x="518" y="468" width="180" height="52" rx="12" fill="#18181B" stroke="#27272A" stroke-width="2" />
+  <text x="608" y="502" text-anchor="middle" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="20" font-weight="600">MP3 Audio</text>
+</svg>

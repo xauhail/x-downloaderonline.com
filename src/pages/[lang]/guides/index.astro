@@ -1,0 +1,13 @@
+---
+import GuidesIndex from '../../../components/GuidesIndex.astro';
+import type { Locale } from '../../../i18n/locales';
+
+export function getStaticPaths() {
+  const langs: Exclude<Locale, 'en'>[] = ['id', 'es', 'de'];
+  return langs.map((lang) => ({ params: { lang }, props: { locale: lang } }));
+}
+
+const { locale } = Astro.props;
+---
+
+<GuidesIndex locale={locale} />

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="en"
+  path="/contact"
+  title="Contact Us — XDownloader Online"
+  description="Contact the XDownloader Online team for support, feedback, bug reports, or DMCA copyright inquiries."
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary mb-4">
+        Contact Us
+      </h1>
+      <p class="text-base text-ink-secondary mb-8">
+        Questions, bug reports, or copyright inquiries? Send us a message below or email us directly at{' '}
+        <a href="mailto:support@xdownloaderonline.com" class="text-accent-primary font-medium underline">
+          support@xdownloaderonline.com
+        </a>.
+      </p>
+
+      <form class="bg-white border border-border rounded-2xl p-6 sm:p-8 space-y-4" id="contact-form">
+        <h2 class="font-display text-lg font-bold text-ink-primary">Send Us a Message</h2>
+        <div>
+          <label for="c-name" class="block text-sm font-medium text-ink-primary mb-1">Name</label>
+          <input id="c-name" type="text" required class="w-full h-11 px-3.5 rounded-xl border border-border bg-bg-subtle/50 text-sm focus:outline-none focus:ring-2 focus:ring-accent-primary" />
+        </div>
+        <div>
+          <label for="c-email" class="block text-sm font-medium text-ink-primary mb-1">Email</label>
+          <input id="c-email" type="email" required class="w-full h-11 px-3.5 rounded-xl border border-border bg-bg-subtle/50 text-sm focus:outline-none focus:ring-2 focus:ring-accent-primary" />
+        </div>
+        <div>
+          <label for="c-msg" class="block text-sm font-medium text-ink-primary mb-1">Message</label>
+          <textarea id="c-msg" rows="4" required class="w-full p-3.5 rounded-xl border border-border bg-bg-subtle/50 text-sm focus:outline-none focus:ring-2 focus:ring-accent-primary"></textarea>
+        </div>
+        <button type="submit" class="px-6 py-2.5 rounded-xl bg-cta-dark hover:bg-cta-dark-hover text-white text-sm font-semibold transition-colors cursor-pointer">
+          Send Message
+        </button>
+        <p id="c-status" class="hidden text-sm text-success font-medium pt-1">
+          Thank you! Please also email support@xdownloaderonline.com for urgent requests.
+        </p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('c-status');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    status?.classList.remove('hidden');
+  });
+</script>

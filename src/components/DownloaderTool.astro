@@ -1,0 +1,340 @@
+---
+import type { SiteTranslations, ToolCopy } from '../i18n/types';
+
+interface Props {
+  t: SiteTranslations;
+  tool: ToolCopy;
+}
+
+const { t, tool } = Astro.props;
+
+const SAMPLE_PRESETS: Record<ToolCopy['defaultFormat'], {
+  url: string;
+  author: string;
+  caption: string;
+  items: { label: string; quality: string; size: string; format: string }[];
+}> = {
+  auto: {
+    url: 'https://x.com/NASA/status/1845123456789012345',
+    author: '@NASA',
+    caption: 'Sample Preview: 1080p HD mission launch highlight clip ready for archival.',
+    items: [
+      { label: 'Full HD MP4 Video', quality: '1080p • H.264 + AAC', size: '4.8 MB', format: 'MP4' },
+      { label: 'Standard HD MP4 Video', quality: '720p • H.264 + AAC', size: '2.3 MB', format: 'MP4' },
+      { label: 'Mobile Saver MP4 Video', quality: '480p • H.264 + AAC', size: '1.1 MB', format: 'MP4' },
+      { label: 'Audio Track Only', quality: '192 kbps • Stereo', size: '420 KB', format: 'MP3' },
+    ],
+  },
+  mp4: {
+    url: 'https://x.com/SpaceX/status/1845987654321098765',
+    author: '@SpaceX',
+    caption: 'Sample Preview: High-bitrate 1080p MP4 video stream extracted from public post.',
+    items: [
+      { label: '1080p Full HD MP4', quality: '1920x1080 • 2176 kbps', size: '5.4 MB', format: 'MP4' },
+      { label: '720p HD MP4', quality: '1280x720 • 832 kbps', size: '2.1 MB', format: 'MP4' },
+      { label: '480p SD MP4', quality: '854x480 • 256 kbps', size: '890 KB', format: 'MP4' },
+    ],
+  },
+  gif: {
+    url: 'https://x.com/GIPHY/status/1845555123456789012',
+    author: '@GIPHY',
+    caption: 'Sample Preview: Looping X GIF stream available as lossless H.264 MP4 or universal GIF.',
+    items: [
+      { label: 'Original Looping MP4', quality: '720x720 • 60 fps', size: '680 KB', format: 'MP4' },
+      { label: 'Universal Animated GIF', quality: '480x480 • 256-color', size: '1.4 MB', format: 'GIF' },
+    ],
+  },
+  image: {
+    url: 'https://x.com/esa/status/1845777888999000111',
+    author: '@esa',
+    caption: 'Sample Preview: Uncompressed :orig resolution JPG/PNG photo set extracted by link.',
+    items: [
+      { label: 'Photo 1 (Original :orig)', quality: '4096x2730 • JPG', size: '1.9 MB', format: 'JPG' },
+      { label: 'Photo 2 (Original :orig)', quality: '3840x2160 • JPG', size: '1.5 MB', format: 'JPG' },
+    ],
+  },
+  mp3: {
+    url: 'https://x.com/TEDTalks/status/1845333444555666777',
+    author: '@TEDTalks',
+    caption: 'Sample Preview: Clean AAC/MP3 audio stream extracted from public X video or broadcast.',
+    items: [
+      { label: 'High-Quality MP3 Audio', quality: '320 kbps • 48 kHz', size: '1.8 MB', format: 'MP3' },
+      { label: 'Compact MP3 Audio', quality: '128 kbps • 44.1 kHz', size: '740 KB', format: 'MP3' },
+    ],
+  },
+};
+
+const preset = SAMPLE_PRESETS[tool.defaultFormat] ?? SAMPLE_PRESETS.auto;
+---
+
+<div
+  class="max-w-3xl mx-auto bg-white border border-border rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-4 sm:p-6"
+  data-downloader-root
+  data-sample-url={preset.url}
+  data-invalid-msg={t.toolUi.invalidUrl}
+  data-error-msg={t.toolUi.errorGeneric}
+  data-nsfw-msg={t.toolUi.nsfwBlocked}
+  data-save-label={t.toolUi.saveOption}
+  data-processing-msg={t.toolUi.processing}
+>
+  <form id="x-extract-form" class="space-y-3" novalidate>
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <div class="relative flex-1 min-w-0">
+        <input
+          id="x-url-input"
+          type="url"
+          required
+          value={preset.url}
+          inputmode="url"
+          autocomplete="off"
+          placeholder={t.toolUi.placeholder}
+          aria-label={t.toolUi.placeholder}
+          class="w-full h-12 sm:h-13 pl-3.5 sm:pl-4 pr-20 rounded-xl border border-border bg-bg-subtle/60 text-sm sm:text-base font-mono text-ink-primary placeholder:font-sans placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-accent-primary focus:bg-white transition-all"
+        />
+        <button
+          type="button"
+          id="x-paste-btn"
+          class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-border text-ink-secondary hover:text-ink-primary hover:border-ink-muted transition-colors cursor-pointer"
+        >
+          {t.toolUi.pasteBtn}
+        </button>
+      </div>
+
+      <button
+        type="submit"
+        id="x-submit-btn"
+        class="h-12 sm:h-13 px-6 rounded-xl bg-cta-dark hover:bg-cta-dark-hover text-white font-semibold text-sm sm:text-base transition-colors shrink-0 cursor-pointer flex items-center justify-center gap-2"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+        </svg>
+        <span>{t.toolUi.downloadBtn}</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
+        <label for="x-format-select" class="font-medium text-ink-muted">{t.toolUi.formatLabel}:</label>
+        <select
+          id="x-format-select"
+          class="rounded-lg border border-border bg-bg-subtle/60 px-2.5 py-1 text-xs font-medium text-ink-primary focus:outline-none focus:ring-2 focus:ring-accent-primary"
+        >
+          <option value="auto" selected={tool.defaultFormat === 'auto'}>{t.toolUi.formats.auto}</option>
+          <option value="mp4" selected={tool.defaultFormat === 'mp4'}>{t.toolUi.formats.mp4}</option>
+          <option value="gif" selected={tool.defaultFormat === 'gif'}>{t.toolUi.formats.gif}</option>
+          <option value="image" selected={tool.defaultFormat === 'image'}>{t.toolUi.formats.image}</option>
+          <option value="mp3" selected={tool.defaultFormat === 'mp3'}>{t.toolUi.formats.mp3}</option>
+        </select>
+        <button
+          type="button"
+          id="x-clear-btn"
+          class="px-2.5 py-1 rounded-lg border border-border bg-white text-xs font-medium text-ink-secondary hover:text-ink-primary hover:border-ink-muted transition-colors cursor-pointer"
+        >
+          {t.toolUi.clearBtn}
+        </button>
+        <button
+          type="button"
+          id="x-sample-btn"
+          class="px-2.5 py-1 rounded-lg border border-border bg-white text-xs font-medium text-accent-primary hover:border-accent-primary transition-colors cursor-pointer"
+        >
+          Load Sample
+        </button>
+      </div>
+      <p class="text-xs text-ink-muted">{t.toolUi.sampleHint}</p>
+    </div>
+  </form>
+
+  <div id="x-status-box" class="hidden mt-4 rounded-xl border p-4 text-sm" role="status" aria-live="polite"></div>
+
+  <output id="x-result-box" class="block mt-5 pt-5 border-t border-border" for="x-url-input x-format-select">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <div class="flex items-center gap-2">
+        <h2 class="font-display font-bold text-base text-ink-primary">{t.toolUi.resultTitle}</h2>
+        <span id="x-preview-badge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-bg-subtle text-ink-secondary border border-border">
+          Sample Preview
+        </span>
+      </div>
+      <span id="x-result-author" class="text-xs font-mono text-ink-muted">{preset.author}</span>
+    </div>
+    <p id="x-result-caption" class="text-sm text-ink-secondary mb-4">{preset.caption}</p>
+    <div id="x-result-items" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {preset.items.map((item) => (
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border bg-bg-subtle/50">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-ink-primary truncate">{item.label}</div>
+            <div class="text-xs font-mono text-ink-muted">{item.quality} &bull; {item.size}</div>
+          </div>
+          <span class="shrink-0 px-3 py-1.5 rounded-lg bg-accent-primary text-white text-xs font-semibold">
+            {item.format}
+          </span>
+        </div>
+      ))}
+    </div>
+  </output>
+
+  <p class="mt-4 text-[11px] text-ink-muted text-center">
+    {t.toolUi.copyrightNote}
+  </p>
+</div>
+
+<script>
+  const root = document.querySelector('[data-downloader-root]') as HTMLElement | null;
+  if (root) {
+    const form = document.getElementById('x-extract-form') as HTMLFormElement;
+    const input = document.getElementById('x-url-input') as HTMLInputElement;
+    const pasteBtn = document.getElementById('x-paste-btn') as HTMLButtonElement;
+    const clearBtn = document.getElementById('x-clear-btn') as HTMLButtonElement;
+    const sampleBtn = document.getElementById('x-sample-btn') as HTMLButtonElement;
+    const formatSelect = document.getElementById('x-format-select') as HTMLSelectElement;
+    const statusBox = document.getElementById('x-status-box') as HTMLDivElement;
+    const resultBox = document.getElementById('x-result-box') as HTMLElement;
+    const previewBadge = document.getElementById('x-preview-badge') as HTMLSpanElement;
+    const resultItems = document.getElementById('x-result-items') as HTMLDivElement;
+    const resultAuthor = document.getElementById('x-result-author') as HTMLSpanElement;
+    const resultCaption = document.getElementById('x-result-caption') as HTMLParagraphElement;
+
+    const initialSampleHtml = resultItems.innerHTML;
+    const initialAuthor = resultAuthor.textContent || '';
+    const initialCaption = resultCaption.textContent || '';
+
+    const showStatus = (msg: string, type: 'info' | 'error') => {
+      statusBox.className =
+        type === 'error'
+          ? 'mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700'
+          : 'mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-800';
+      statusBox.textContent = msg;
+      statusBox.classList.remove('hidden');
+    };
+
+    const isValidXUrl = (url: string) => {
+      try {
+        const parsed = new URL(url.trim());
+        const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+        return (host === 'x.com' || host === 'twitter.com' || host === 'mobile.twitter.com') && /\/status\/\d+/.test(parsed.pathname);
+      } catch {
+        return false;
+      }
+    };
+
+    pasteBtn?.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) input.value = text.trim();
+        input.focus();
+      } catch {
+        input.focus();
+      }
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      input.value = '';
+      statusBox.classList.add('hidden');
+      resultBox.classList.add('hidden');
+      input.focus();
+    });
+
+    sampleBtn?.addEventListener('click', () => {
+      input.value = root.dataset.sampleUrl || '';
+      statusBox.classList.add('hidden');
+      resultAuthor.textContent = initialAuthor;
+      resultCaption.textContent = initialCaption;
+      resultItems.innerHTML = initialSampleHtml;
+      previewBadge?.classList.remove('hidden');
+      resultBox.classList.remove('hidden');
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      resultBox.classList.add('hidden');
+      const url = input.value.trim();
+
+      if (!isValidXUrl(url)) {
+        showStatus(root.dataset.invalidMsg || 'Invalid X URL.', 'error');
+        return;
+      }
+
+      showStatus(root.dataset.processingMsg || 'Processing...', 'info');
+
+      try {
+        const res = await fetch('/api/extract', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, format: formatSelect.value }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          if (data?.code === 'NSFW_BLOCKED') {
+            showStatus(root.dataset.nsfwMsg || 'Sensitive content blocked.', 'error');
+          } else {
+            showStatus(data?.error || root.dataset.errorMsg || 'Failed to extract.', 'error');
+          }
+          return;
+        }
+
+        statusBox.classList.add('hidden');
+        previewBadge?.classList.add('hidden');
+        resultAuthor.textContent = data.author ? `@${data.author}` : '';
+        resultCaption.textContent = data.text || '';
+        resultItems.innerHTML = '';
+
+        for (const item of data.media || []) {
+          const card = document.createElement('div');
+          card.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl border border-border bg-bg-subtle/50';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+
+          const title = document.createElement('div');
+          title.className = 'text-sm font-semibold text-ink-primary truncate';
+          title.textContent = item.label;
+
+          const meta = document.createElement('div');
+          meta.className = 'text-xs font-mono text-ink-muted';
+          meta.textContent = item.quality || item.type.toUpperCase();
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-1.5 shrink-0';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className =
+            'px-2.5 py-2 rounded-lg border border-border bg-white hover:border-ink-muted text-xs font-medium text-ink-secondary cursor-pointer';
+          copyBtn.textContent = 'Copy';
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(item.url);
+              copyBtn.textContent = 'Copied';
+              setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+            } catch {
+              // ignore clipboard errors
+            }
+          });
+
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer nofollow';
+          link.setAttribute('download', '');
+          link.className =
+            'px-3.5 py-2 rounded-lg bg-accent-primary hover:bg-accent-hover text-white text-xs font-semibold transition-colors';
+          link.textContent = root.dataset.saveLabel || 'Save File';
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(link);
+          card.appendChild(info);
+          card.appendChild(actions);
+          resultItems.appendChild(card);
+        }
+
+        resultBox.classList.remove('hidden');
+      } catch {
+        showStatus(root.dataset.errorMsg || 'Network error.', 'error');
+      }
+    });
+  }
+</script>

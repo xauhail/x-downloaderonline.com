@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="en"
+  path="/about"
+  title="About Us — XDownloader Online"
+  description="Learn about XDownloader Online, our mission to provide fast, privacy-first X (Twitter) media archiving tools for creators and researchers."
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary mb-6">
+        About XDownloader Online
+      </h1>
+      <div class="bg-white border border-border rounded-2xl p-6 sm:p-8 space-y-5 text-base text-ink-secondary leading-relaxed">
+        <p>
+          <strong>XDownloader Online</strong> is an independent web utility built for social media creators, video editors, journalists, and researchers who need a fast, clean way to archive publicly available X (formerly Twitter) videos, GIFs, and images.
+        </p>
+        <h2 class="font-display text-xl font-bold text-ink-primary pt-2">Our Core Principles</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Privacy-First Architecture:</strong> We never require your X account login, never track personal downloads, and never store media files on our servers.</li>
+          <li><strong>Public Content Only:</strong> Our extractor strictly respects private/protected accounts and blocks sensitive or restricted posts.</li>
+          <li><strong>Zero Invasive Ads or Software:</strong> Everything runs cleanly in your browser on desktop, iOS, and Android with zero APK or desktop software installs.</li>
+        </ul>
+        <p>
+          Have feedback or partnership inquiries? Reach us anytime via our <a href="/contact" class="text-accent-primary underline">Contact page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

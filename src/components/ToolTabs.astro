@@ -1,0 +1,35 @@
+---
+import { getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+import type { ToolKey } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  activeTool: ToolKey;
+}
+
+const { locale, activeTool } = Astro.props;
+const t = getTranslations(locale);
+
+const TAB_KEYS: ToolKey[] = ['home', 'gif', 'image', 'bookmark', 'mp3', 'extension', 'iphone', 'android', 'pc'];
+---
+
+<div class="flex flex-wrap items-center justify-center gap-1.5 mb-5" role="navigation" aria-label="Tool categories">
+  {TAB_KEYS.map((key) => {
+    const tool = t.tools[key];
+    const isActive = key === activeTool;
+    return (
+      <a
+        href={getLocalizedPath(locale, tool.slug)}
+        class={`px-3 py-1.5 rounded-full text-xs sm:text-[13px] font-medium border transition-colors ${
+          isActive
+            ? 'bg-cta-dark text-white border-cta-dark'
+            : 'bg-white text-ink-secondary border-border hover:border-border-strong hover:text-ink-primary'
+        }`}
+        aria-current={isActive ? 'page' : undefined}
+      >
+        {tool.tabLabel}
+      </a>
+    );
+  })}
+</div>

@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from './AdSlot.astro';
+import { getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+import type { GuideArticle } from '../data/guides';
+
+interface Props {
+  locale: Locale;
+  article: GuideArticle;
+}
+
+const { locale, article } = Astro.props;
+const t = getTranslations(locale);
+const path = `/guides/${article.slug}`;
+const siteBase = 'https://xdownloaderonline.com';
+const ENGLISH_ONLY_PATHS = new Set(['/about', '/contact', '/privacy-policy', '/cookies', '/terms', '/disclaimer', '/dmca', '/faq']);
+const resolveToolHref = (targetPath: string) =>
+  ENGLISH_ONLY_PATHS.has(targetPath) ? targetPath : getLocalizedPath(locale, targetPath);
+
+const graphSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: article.title[locale],
+      description: article.excerpt[locale],
+      datePublished: article.updatedAt,
+      dateModified: article.updatedAt,
+      author: {
+        '@type': 'Organization',
+        name: t.brandName,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}${getLocalizedPath(locale, '/')}` },
+        { '@type': 'ListItem', position: 2, name: t.nav.guides, item: `${siteBase}${getLocalizedPath(locale, '/guides')}` },
+        { '@type': 'ListItem', position: 3, name: article.title[locale], item: `${siteBase}${getLocalizedPath(locale, path)}` },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  path={path}
+  title={`${article.title[locale]} — ${t.brandName}`}
+  description={article.excerpt[locale]}
+  schemas={[graphSchema]}
+>
+  <article class="py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <a href={getLocalizedPath(locale, '/guides')} class="text-sm font-medium text-accent-primary hover:text-accent-hover">
+          &larr; {t.nav.guides}
+        </a>
+      </div>
+
+      <header class="mb-8">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-ink-muted mb-3">
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-accent-primary font-semibold">{article.category}</span>
+          <span>{article.readTime}</span>
+          <span>&bull;</span>
+          <span>{article.updatedAt}</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary leading-tight mb-4">
+          {article.title[locale]}
+        </h1>
+        <p class="text-lg text-ink-secondary leading-relaxed mb-6">{article.excerpt[locale]}</p>
+
+        <figure class="aspect-video w-full rounded-2xl border border-border bg-cta-dark overflow-hidden relative flex items-center justify-center p-6 sm:p-10">
+          <svg class="w-full h-full max-w-xl" viewBox="0 0 800 450" fill="none" role="img" aria-label={article.title[locale]}>
+            <rect width="800" height="450" rx="16" fill="#09090B" />
+            <circle cx="680" cy="90" r="110" fill={article.accentColor} fill-opacity="0.18" />
+            <circle cx="120" cy="370" r="95" fill={article.accentColor} fill-opacity="0.12" />
+            <rect x="64" y="64" width="160" height="32" rx="16" fill={article.accentColor} fill-opacity="0.22" stroke={article.accentColor} />
+            <text x="144" y="85" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="600">
+              {article.category}
+            </text>
+            <rect x="64" y="132" width="672" height="170" rx="14" fill="#18181B" stroke="#27272A" />
+            <rect x="92" y="168" width="420" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+            <rect x="92" y="206" width="320" height="16" rx="5" fill="#94A3B8" fill-opacity="0.6" />
+            <rect x="92" y="236" width="240" height="16" rx="5" fill="#94A3B8" fill-opacity="0.4" />
+            <rect x="556" y="168" width="148" height="96" rx="12" fill={article.accentColor} fill-opacity="0.25" stroke={article.accentColor} />
+            <path d="M630 194V234M630 234L614 218M630 234L646 218" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="64" y="366" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="14">
+              xdownloaderonline.com &bull; {article.readTime}
+            </text>
+          </svg>
+        </figure>
+      </header>
+
+      <AdSlot slotId="hero-bottom" />
+
+      <div class="space-y-8 bg-white border border-border rounded-2xl p-6 sm:p-8">
+        {article.sections.map((sec) => (
+          <section class="space-y-3">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-ink-primary">
+              {sec.heading[locale]}
+            </h2>
+            <p class="text-base text-ink-secondary leading-relaxed">{sec.body[locale]}</p>
+            {sec.extraParagraphs?.map((para) => (
+              <p class="text-base text-ink-secondary leading-relaxed">{para}</p>
+            ))}
+          </section>
+        ))}
+
+        <div class="pt-6 border-t border-border space-y-4">
+          <h3 class="font-display font-bold text-base text-ink-primary">
+            Recommended Tools for This Workflow
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            {article.relatedTools.map((rt) => (
+              <a
+                href={resolveToolHref(rt.path)}
+                class="px-4 py-2 rounded-xl bg-bg-subtle hover:bg-cta-dark hover:text-white text-ink-primary text-sm font-semibold border border-border transition-colors"
+              >
+                {rt.label} &rarr;
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <AdSlot slotId="in-article" />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,40 @@
+# XDownloader Online
+
+> Fast, free, browser-based X (formerly Twitter) video, GIF, image, and MP3 audio archiver. Zero watermarks, no account login, and no server-side media storage.
+
+## Core Tools
+- [X Video Downloader](https://xdownloaderonline.com/): Save public X (Twitter) videos in 1080p Full HD, 720p HD, and 480p SD MP4.
+- [X GIF Downloader](https://xdownloaderonline.com/x-gif-downloader): Extract looping X animated GIFs as native H.264 MP4 or universal GIF.
+- [X Image Downloader](https://xdownloaderonline.com/x-image-downloader): Download single and multi-photo X posts in original 4K (:orig) JPG/PNG resolution.
+- [X Bookmark Downloader](https://xdownloaderonline.com/x-bookmark-downloader): Archive bookmarked public X posts offline without OAuth login.
+- [X to MP3 Converter](https://xdownloaderonline.com/x-to-mp3): Extract clean audio tracks from public X video clips and broadcasts.
+
+## Device & Browser Guides
+- [iPhone / iOS Safari Guide](https://xdownloaderonline.com/iphone): Save X videos directly to Apple Files and Photos Camera Roll.
+- [Android Chrome Guide](https://xdownloaderonline.com/android): Save X videos directly to Android Downloads & Gallery with no APK.
+- [Windows PC & macOS Guide](https://xdownloaderonline.com/pc-mac): Download timeline-ready H.264 MP4 files on desktop.
+- [Browser Extension Workflow](https://xdownloaderonline.com/extension): Zero-permission Chrome, Edge, and Brave bookmark workflow.
+
+## Editorial Guides
+- [How to Save X Videos in 1080p HD MP4](https://xdownloaderonline.com/guides/how-to-save-x-videos-hd)
+- [X GIF vs Looping MP4](https://xdownloaderonline.com/guides/mp4-vs-gif-twitter-formats)
+- [Troubleshooting X Video Downloads](https://xdownloaderonline.com/guides/fix-x-video-not-downloading)
+- [Copyright, Fair Use & Creator Rights](https://xdownloaderonline.com/guides/fair-use-social-media-content)
+- [Save X Videos to iPhone Camera Roll via Safari](https://xdownloaderonline.com/guides/save-x-videos-iphone-safari-guide)
+- [Download X Photos in Full 4K :orig Resolution](https://xdownloaderonline.com/guides/x-image-orig-resolution-guide)
+
+## Languages
+- English: https://xdownloaderonline.com/
+- Bahasa Indonesia: https://xdownloaderonline.com/id/
+- Español: https://xdownloaderonline.com/es/
+- Deutsch: https://xdownloaderonline.com/de/
+
+## Trust & Policies
+- [About](https://xdownloaderonline.com/about)
+- [FAQ](https://xdownloaderonline.com/faq)
+- [Privacy Policy](https://xdownloaderonline.com/privacy-policy)
+- [Cookie Policy](https://xdownloaderonline.com/cookies)
+- [Terms of Service](https://xdownloaderonline.com/terms)
+- [Disclaimer](https://xdownloaderonline.com/disclaimer)
+- [DMCA](https://xdownloaderonline.com/dmca)
+- [Contact](https://xdownloaderonline.com/contact)

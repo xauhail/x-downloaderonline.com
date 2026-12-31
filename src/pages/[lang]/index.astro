@@ -1,0 +1,13 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import type { Locale } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  const langs: Exclude<Locale, 'en'>[] = ['id', 'es', 'de'];
+  return langs.map((lang) => ({ params: { lang }, props: { locale: lang } }));
+}
+
+const { locale } = Astro.props;
+---
+
+<ToolPage locale={locale} toolKey="home" />

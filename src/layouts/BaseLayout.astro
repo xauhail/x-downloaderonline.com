@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LOCALE_META, getAlternateLinks, getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  schemas?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { locale, path, title, description, schemas = [], noindex = false } = Astro.props;
+const t = getTranslations(locale);
+const meta = LOCALE_META[locale];
+const siteBase = 'https://xdownloaderonline.com';
+const canonicalUrl = `${siteBase}${getLocalizedPath(locale, path)}`;
+const ENGLISH_ONLY_PATHS = new Set([
+  '/about',
+  '/contact',
+  '/privacy-policy',
+  '/cookies',
+  '/terms',
+  '/disclaimer',
+  '/dmca',
+  '/faq',
+]);
+const isLocalizedRoute = !ENGLISH_ONLY_PATHS.has(path);
+const alternates = isLocalizedRoute
+  ? getAlternateLinks(path, siteBase)
+  : [{ locale: 'en' as Locale, hreflang: 'en', href: canonicalUrl }];
+const xDefaultUrl = `${siteBase}${getLocalizedPath('en', path)}`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'XDownloader Online',
+  url: siteBase,
+  logo: `${siteBase}/favicon.svg`,
+};
+---
+
+<!doctype html>
+<html lang={meta.hreflang} dir={meta.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+    {isLocalizedRoute && <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteBase}/og-image.svg`} />
+    <meta property="og:site_name" content={t.brandName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteBase}/og-image.svg`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col bg-bg-canvas text-ink-primary">
+    <Header locale={locale} currentPath={path} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} currentPath={path} />
+  </body>
+</html>

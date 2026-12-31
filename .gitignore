@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build & Framework outputs
+dist/
+.astro/
+.cloudflare/
+.wrangler/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

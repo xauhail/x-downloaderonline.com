@@ -1,0 +1,9 @@
+---
+interface Props {
+  slotId: 'hero-bottom' | 'in-article' | 'footer-top';
+}
+
+const { slotId } = Astro.props;
+---
+
+<div class="my-4" data-ad-slot={slotId} aria-hidden="true"></div>

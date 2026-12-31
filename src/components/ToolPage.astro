@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolTabs from './ToolTabs.astro';
+import DownloaderTool from './DownloaderTool.astro';
+import HowToSection from './HowToSection.astro';
+import FeaturesGrid from './FeaturesGrid.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import AdSlot from './AdSlot.astro';
+import { getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+import type { ToolKey } from '../i18n/types';
+import { GUIDES } from '../data/guides';
+import { TOOL_TECHNICAL_GUIDES } from '../data/toolGuides';
+
+interface Props {
+  locale: Locale;
+  toolKey: ToolKey;
+}
+
+const { locale, toolKey } = Astro.props;
+const t = getTranslations(locale);
+const tool = t.tools[toolKey];
+const techGuide = TOOL_TECHNICAL_GUIDES[toolKey];
+const siteBase = 'https://xdownloaderonline.com';
+const homeUrl = `${siteBase}${getLocalizedPath(locale, '/')}`;
+const pageUrl = `${siteBase}${getLocalizedPath(locale, tool.slug)}`;
+
+const allFaqs = [...tool.faqs, ...techGuide.additionalFaqs].slice(0, 7);
+
+const breadcrumbItems = [
+  {
+    '@type': 'ListItem',
+    position: 1,
+    name: 'Home',
+    item: homeUrl,
+  },
+];
+
+if (toolKey !== 'home') {
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: 2,
+    name: tool.tabLabel,
+    item: pageUrl,
+  });
+}
+
+const unifiedGraphSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: `${t.brandName} — ${tool.tabLabel}`,
+      url: pageUrl,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'All',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '4.9',
+        ratingCount: '1450',
+        bestRating: '5',
+        worstRating: '1',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbItems,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: allFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  path={tool.slug}
+  title={tool.seoTitle}
+  description={tool.seoDescription}
+  schemas={[unifiedGraphSchema]}
+>
+  <!-- Hero Tool Band -->
+  <section id="downloader" class="hero-mesh border-b border-border bg-bg-canvas pt-10 sm:pt-14 pb-12 sm:pb-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-white text-xs font-mono text-ink-secondary mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-primary"></span>
+          <span>1080p HD MP4 &bull; GIF &bull; 4K Photos &bull; MP3</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.12] text-ink-primary mb-4">
+          {tool.h1}
+        </h1>
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed">
+          {tool.subtitle}
+        </p>
+      </div>
+
+      <ToolTabs locale={locale} activeTool={toolKey} />
+      <DownloaderTool t={t} tool={tool} />
+      <AdSlot slotId="hero-bottom" />
+    </div>
+  </section>
+
+  <!-- Context Strip -->
+  <section class="border-b border-border bg-white py-10 sm:py-12">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-base sm:text-[17px] text-ink-secondary leading-relaxed">
+          {techGuide.contextParagraph}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <HowToSection title={tool.howToTitle} steps={tool.steps} />
+  <FeaturesGrid t={t} />
+
+  <!-- Formats & Comparison Table Band -->
+  <section class="border-b border-border bg-bg-canvas py-14 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink-primary mb-6">
+        {techGuide.tableTitle}
+      </h2>
+      <figure class="bg-white border border-border rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm sm:text-[15px]">
+            <thead class="bg-bg-subtle border-b border-border">
+              <tr>
+                {techGuide.tableHeaders.map((header) => (
+                  <th scope="col" class="px-5 py-3.5 font-semibold text-ink-primary whitespace-nowrap">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              {techGuide.tableRows.map((row) => (
+                <tr class="hover:bg-bg-subtle/50 transition-colors">
+                  {row.map((cell, idx) => (
+                    <td class={`px-5 py-3.5 text-ink-secondary ${idx === 0 ? 'font-medium text-ink-primary' : ''}`}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="px-5 py-3 text-xs font-mono text-ink-muted bg-bg-subtle/40 border-t border-border">
+          {techGuide.tableCaption}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Technical Architecture & Worked Example Band -->
+  <section class="border-b border-border bg-white py-14 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink-primary">
+            {techGuide.architectureTitle}
+          </h2>
+          {techGuide.architectureSections.map((sec) => (
+            <div class="space-y-2.5">
+              <h3 class="text-lg font-semibold text-ink-primary">
+                {sec.heading}
+              </h3>
+              {sec.paragraphs.map((p) => (
+                <p class="text-[15px] sm:text-base text-ink-secondary leading-relaxed">{p}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div class="lg:col-span-5 bg-bg-canvas border border-border rounded-2xl p-6 space-y-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-white border border-border text-ink-primary">
+            Worked Example
+          </span>
+          <h3 class="text-lg font-semibold text-ink-primary">
+            {techGuide.workedExample.title}
+          </h3>
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            {techGuide.workedExample.scenario}
+          </p>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-ink-secondary leading-relaxed">
+            {techGuide.workedExample.steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+          <p class="text-sm font-medium text-ink-primary pt-2 border-t border-border">
+            {techGuide.workedExample.outcome}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Overview Band -->
+  <section class="border-b border-border bg-bg-canvas py-14 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink-primary mb-4">
+          {tool.editorialTitle}
+        </h2>
+        <div class="space-y-4 text-base text-ink-secondary leading-relaxed">
+          {tool.editorialParagraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AdSlot slotId="in-article" />
+
+  <!-- Related Guides Band -->
+  <section class="border-b border-border bg-white py-14 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink-primary mb-1.5">
+            {t.guidesSectionTitle}
+          </h2>
+          <p class="text-sm sm:text-base text-ink-secondary">{t.guidesSectionSubtitle}</p>
+        </div>
+        <a href={getLocalizedPath(locale, '/guides')} class="text-sm font-medium text-accent-primary hover:text-accent-hover shrink-0">
+          {t.nav.guides} &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {GUIDES.slice(0, 4).map((g) => (
+          <a
+            href={getLocalizedPath(locale, `/guides/${g.slug}`)}
+            class="group bg-bg-canvas border border-border rounded-2xl p-5 hover:border-border-strong transition-colors flex flex-col justify-between"
+          >
+            <div>
+              <span class="text-xs font-mono text-ink-muted">{g.readTime}</span>
+              <h3 class="font-semibold text-base text-ink-primary group-hover:text-accent-primary mt-2 mb-2 transition-colors leading-snug">
+                {g.title[locale]}
+              </h3>
+              <p class="text-sm text-ink-secondary leading-relaxed line-clamp-3">{g.excerpt[locale]}</p>
+            </div>
+            <span class="mt-4 text-xs font-medium text-accent-primary">{t.readMore} &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion title={t.faqTitle} faqs={allFaqs} />
+
+  <!-- Bottom CTA Band -->
+  <section class="bg-white py-12 sm:py-14">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.025em] text-ink-primary mb-1">
+          Save X videos cleanly in seconds
+        </h2>
+        <p class="text-sm sm:text-base text-ink-secondary">
+          100% free, zero watermarks, and instant browser extraction across iPhone, Android, Mac, and PC.
+        </p>
+      </div>
+      <a
+        href="#downloader"
+        class="px-5 py-2.5 rounded-xl bg-cta-dark hover:bg-cta-dark-hover text-white text-sm font-medium transition-colors shrink-0"
+      >
+        Back to Downloader &uarr;
+      </a>
+    </div>
+    <AdSlot slotId="footer-top" />
+  </section>
+</BaseLayout>

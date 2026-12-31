@@ -1,0 +1,106 @@
+---
+import { LOCALES, LOCALE_META, getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getTranslations(locale);
+const year = new Date().getFullYear();
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/$/, '');
+const ENGLISH_ONLY_PATHS = new Set([
+  '/about',
+  '/contact',
+  '/privacy-policy',
+  '/cookies',
+  '/terms',
+  '/disclaimer',
+  '/dmca',
+  '/faq',
+]);
+const switcherPath = ENGLISH_ONLY_PATHS.has(normalizedPath) ? '/' : currentPath;
+---
+
+<footer class="border-t border-border bg-bg-canvas">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#171717" />
+            <path d="M11 10L16.8 17.8L10.8 25.5H13.1L17.9 19.3L22.5 25.5H26.2L20 17.2L25.6 10H23.3L18.9 15.7L14.7 10H11Z" fill="#FFFFFF" />
+            <circle cx="28" cy="28" r="4" fill="#0070F3" />
+          </svg>
+          <span class="font-semibold tracking-[-0.025em] text-[15px] text-ink-primary">
+            XDownloader <span class="font-normal text-ink-secondary">Online</span>
+          </span>
+        </div>
+        <p class="text-sm text-ink-secondary leading-relaxed">
+          {t.footer.description}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-sm text-ink-primary mb-3">{t.footer.toolsHeading}</h3>
+        <ul class="space-y-2 text-sm text-ink-secondary">
+          <li><a href={getLocalizedPath(locale, '/')} class="hover:text-ink-primary transition-colors">{t.tools.home.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/x-gif-downloader')} class="hover:text-ink-primary transition-colors">{t.tools.gif.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/x-image-downloader')} class="hover:text-ink-primary transition-colors">{t.tools.image.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/x-bookmark-downloader')} class="hover:text-ink-primary transition-colors">{t.tools.bookmark.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/x-to-mp3')} class="hover:text-ink-primary transition-colors">{t.tools.mp3.tabLabel}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-sm text-ink-primary mb-3">{t.footer.guidesHeading}</h3>
+        <ul class="space-y-2 text-sm text-ink-secondary">
+          <li><a href={getLocalizedPath(locale, '/guides')} class="hover:text-ink-primary transition-colors">{t.nav.guides}</a></li>
+          <li><a href={getLocalizedPath(locale, '/iphone')} class="hover:text-ink-primary transition-colors">{t.tools.iphone.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/android')} class="hover:text-ink-primary transition-colors">{t.tools.android.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/pc-mac')} class="hover:text-ink-primary transition-colors">{t.tools.pc.tabLabel}</a></li>
+          <li><a href={getLocalizedPath(locale, '/extension')} class="hover:text-ink-primary transition-colors">{t.tools.extension.tabLabel}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-sm text-ink-primary mb-3">{t.footer.legalHeading}</h3>
+        <ul class="space-y-2 text-sm text-ink-secondary mb-5">
+          <li><a href="/about" class="hover:text-ink-primary transition-colors">{t.footer.about}</a></li>
+          <li><a href="/contact" class="hover:text-ink-primary transition-colors">{t.footer.contact}</a></li>
+          <li><a href="/faq" class="hover:text-ink-primary transition-colors">FAQ &amp; Help</a></li>
+          <li><a href="/privacy-policy" class="hover:text-ink-primary transition-colors">{t.footer.privacy}</a></li>
+          <li><a href="/cookies" class="hover:text-ink-primary transition-colors">Cookie Policy</a></li>
+          <li><a href="/terms" class="hover:text-ink-primary transition-colors">{t.footer.terms}</a></li>
+          <li><a href="/disclaimer" class="hover:text-ink-primary transition-colors">Disclaimer</a></li>
+          <li><a href="/dmca" class="hover:text-ink-primary transition-colors">{t.footer.dmca}</a></li>
+        </ul>
+
+        <h3 class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-2">
+          {t.footer.languagesHeading}
+        </h3>
+        <div class="flex flex-wrap gap-1.5">
+          {LOCALES.map((loc) => (
+            <a
+              href={getLocalizedPath(loc, switcherPath)}
+              class={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
+                loc === locale
+                  ? 'border-cta-dark bg-cta-dark font-medium text-white'
+                  : 'border-border bg-white text-ink-secondary hover:border-border-strong hover:text-ink-primary'
+              }`}
+            >
+              {LOCALE_META[loc].flag} {LOCALE_META[loc].nativeName}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+      <p class="max-w-2xl leading-relaxed">{t.footer.disclaimer}</p>
+      <p class="shrink-0 font-mono">&copy; {year} {t.brandName}. {t.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

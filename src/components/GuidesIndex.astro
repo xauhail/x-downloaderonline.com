@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from './AdSlot.astro';
+import { getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+import { GUIDES } from '../data/guides';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  path="/guides"
+  title={`${t.guidesSectionTitle} — ${t.brandName}`}
+  description={t.guidesSectionSubtitle}
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink-primary mb-3">
+          {t.guidesSectionTitle}
+        </h1>
+        <p class="text-base sm:text-lg text-ink-secondary">{t.guidesSectionSubtitle}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {GUIDES.map((g) => (
+          <a
+            href={getLocalizedPath(locale, `/guides/${g.slug}`)}
+            class="group bg-white border border-border rounded-2xl p-6 hover:border-accent-primary transition-colors flex flex-col justify-between shadow-xs"
+          >
+            <div>
+              <div class="flex items-center gap-3 text-xs font-mono text-ink-muted mb-2">
+                <span>{g.readTime}</span>
+                <span>&bull;</span>
+                <span>{g.updatedAt}</span>
+              </div>
+              <h2 class="font-display font-bold text-xl text-ink-primary group-hover:text-accent-primary mb-2 transition-colors">
+                {g.title[locale]}
+              </h2>
+              <p class="text-sm text-ink-secondary leading-relaxed">{g.excerpt[locale]}</p>
+            </div>
+            <span class="mt-5 text-sm font-semibold text-accent-primary">{t.readMore} &rarr;</span>
+          </a>
+        ))}
+      </div>
+
+      <AdSlot slotId="footer-top" />
+    </div>
+  </section>
+</BaseLayout>

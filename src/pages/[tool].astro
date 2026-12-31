@@ -1,0 +1,22 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import type { ToolKey } from '../i18n/types';
+
+export function getStaticPaths() {
+  const map: { params: { tool: string }; props: { toolKey: ToolKey } }[] = [
+    { params: { tool: 'x-gif-downloader' }, props: { toolKey: 'gif' } },
+    { params: { tool: 'x-image-downloader' }, props: { toolKey: 'image' } },
+    { params: { tool: 'x-bookmark-downloader' }, props: { toolKey: 'bookmark' } },
+    { params: { tool: 'x-to-mp3' }, props: { toolKey: 'mp3' } },
+    { params: { tool: 'extension' }, props: { toolKey: 'extension' } },
+    { params: { tool: 'iphone' }, props: { toolKey: 'iphone' } },
+    { params: { tool: 'android' }, props: { toolKey: 'android' } },
+    { params: { tool: 'pc-mac' }, props: { toolKey: 'pc' } },
+  ];
+  return map;
+}
+
+const { toolKey } = Astro.props;
+---
+
+<ToolPage locale="en" toolKey={toolKey} />

@@ -1,0 +1,147 @@
+---
+import { LOCALES, LOCALE_META, getLocalizedPath, type Locale } from '../i18n/locales';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getTranslations(locale);
+const homeHref = getLocalizedPath(locale, '/');
+const guidesHref = getLocalizedPath(locale, '/guides');
+const extHref = getLocalizedPath(locale, '/extension');
+
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/$/, '');
+const ENGLISH_ONLY_PATHS = new Set([
+  '/about',
+  '/contact',
+  '/privacy-policy',
+  '/cookies',
+  '/terms',
+  '/disclaimer',
+  '/dmca',
+  '/faq',
+]);
+const switcherPath = ENGLISH_ONLY_PATHS.has(normalizedPath) ? '/' : currentPath;
+const isActivePath = (target: string) => {
+  if (target === '/guides') {
+    return normalizedPath === '/guides' || normalizedPath.startsWith('/guides/');
+  }
+  return normalizedPath === target;
+};
+
+const navLinks = [
+  { href: getLocalizedPath(locale, '/x-gif-downloader'), path: '/x-gif-downloader', label: t.tools.gif.tabLabel },
+  { href: getLocalizedPath(locale, '/x-image-downloader'), path: '/x-image-downloader', label: t.tools.image.tabLabel },
+  { href: getLocalizedPath(locale, '/x-to-mp3'), path: '/x-to-mp3', label: t.tools.mp3.tabLabel },
+  { href: extHref, path: '/extension', label: t.nav.extension },
+  { href: guidesHref, path: '/guides', label: t.nav.guides },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg-canvas/95 backdrop-blur-md">
+  <div class="max-w-[1200px] mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <a
+      href={homeHref}
+      class={`flex items-center gap-2 shrink-0 group ${isActivePath('/') ? 'active' : ''}`}
+      aria-current={isActivePath('/') ? 'page' : undefined}
+    >
+      <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#171717" />
+        <path d="M11 10L16.8 17.8L10.8 25.5H13.1L17.9 19.3L22.5 25.5H26.2L20 17.2L25.6 10H23.3L18.9 15.7L14.7 10H11Z" fill="#FFFFFF" />
+        <circle cx="28" cy="28" r="4" fill="#0070F3" />
+      </svg>
+      <span class="font-semibold tracking-[-0.025em] text-[15px] text-ink-primary leading-none">
+        XDownloader <span class="font-normal text-ink-secondary">Online</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1 text-sm" aria-label="Primary">
+      {navLinks.map((item) => {
+        const active = isActivePath(item.path);
+        return (
+          <a
+            href={item.href}
+            class={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
+              active
+                ? 'active bg-bg-subtle text-ink-primary font-medium'
+                : 'text-ink-secondary hover:text-ink-primary hover:bg-bg-subtle/70'
+            }`}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-0.5 rounded-lg border border-border bg-white p-0.5" aria-label="Language switcher">
+        {LOCALES.map((loc) => {
+          const active = loc === locale;
+          return (
+            <a
+              href={getLocalizedPath(loc, switcherPath)}
+              hreflang={LOCALE_META[loc].hreflang}
+              class={`px-2 py-1 rounded-md text-[11px] font-mono font-medium uppercase tracking-wide transition-colors ${
+                active
+                  ? 'active bg-cta-dark text-white'
+                  : 'text-ink-secondary hover:text-ink-primary hover:bg-bg-subtle'
+              }`}
+              aria-current={active ? 'page' : undefined}
+            >
+              {loc}
+            </a>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        id="mobile-nav-toggle"
+        class="md:hidden p-2 rounded-lg border border-border bg-white text-ink-primary hover:bg-bg-subtle transition-colors cursor-pointer"
+        aria-expanded="false"
+        aria-controls="mobile-nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-menu"
+    class="hidden md:hidden border-t border-border bg-white px-4 py-3 space-y-1"
+    aria-label="Mobile navigation"
+  >
+    {navLinks.map((item) => {
+      const active = isActivePath(item.path);
+      return (
+        <a
+          href={item.href}
+          class={`block px-3 py-2 rounded-lg text-sm transition-colors ${
+            active
+              ? 'active bg-bg-subtle text-ink-primary font-medium'
+              : 'text-ink-secondary hover:bg-bg-subtle/70 hover:text-ink-primary'
+          }`}
+          aria-current={active ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      );
+    })}
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const mobileMenu = document.getElementById('mobile-nav-menu');
+  toggleBtn?.addEventListener('click', () => {
+    const isHidden = mobileMenu?.classList.toggle('hidden');
+    toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>

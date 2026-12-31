@@ -1,0 +1,19 @@
+---
+import GuideArticleView from '../../../components/GuideArticleView.astro';
+import type { Locale } from '../../../i18n/locales';
+import { GUIDES, type GuideArticle } from '../../../data/guides';
+
+export function getStaticPaths() {
+  const langs: Exclude<Locale, 'en'>[] = ['id', 'es', 'de'];
+  return langs.flatMap((lang) =>
+    GUIDES.map((article) => ({
+      params: { lang, slug: article.slug },
+      props: { locale: lang, article },
+    }))
+  );
+}
+
+const { locale, article } = Astro.props as { locale: Locale; article: GuideArticle };
+---
+
+<GuideArticleView locale={locale} article={article} />

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-canvas: #FAFAFA;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F5F5F5;
+  --color-ink-primary: #171717;
+  --color-ink-secondary: #4D4D4D;
+  --color-ink-muted: #6B7280;
+  --color-accent-primary: #0070F3;
+  --color-accent-hover: #0761D1;
+  --color-cta-dark: #171717;
+  --color-cta-dark-hover: #2E2E2E;
+  --color-success: #0070F3;
+  --color-border: #EBEBEB;
+  --color-border-strong: #A1A1A1;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-primary);
+    letter-spacing: -0.025em;
+  }
+}
+
+.hero-mesh {
+  background-image:
+    radial-gradient(46% 52% at 18% 16%, rgba(0, 112, 243, 0.14), transparent 70%),
+    radial-gradient(42% 48% at 82% 20%, rgba(121, 40, 202, 0.10), transparent 70%),
+    radial-gradient(40% 42% at 50% 4%, rgba(80, 227, 194, 0.14), transparent 68%),
+    radial-gradient(36% 32% at 28% 52%, rgba(0, 112, 243, 0.06), transparent 70%);
+}

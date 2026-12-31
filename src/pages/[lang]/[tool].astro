@@ -1,0 +1,30 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import type { Locale } from '../../i18n/locales';
+import type { ToolKey } from '../../i18n/types';
+
+export function getStaticPaths() {
+  const langs: Exclude<Locale, 'en'>[] = ['id', 'es', 'de'];
+  const tools: { slug: string; key: ToolKey }[] = [
+    { slug: 'x-gif-downloader', key: 'gif' },
+    { slug: 'x-image-downloader', key: 'image' },
+    { slug: 'x-bookmark-downloader', key: 'bookmark' },
+    { slug: 'x-to-mp3', key: 'mp3' },
+    { slug: 'extension', key: 'extension' },
+    { slug: 'iphone', key: 'iphone' },
+    { slug: 'android', key: 'android' },
+    { slug: 'pc-mac', key: 'pc' },
+  ];
+
+  return langs.flatMap((lang) =>
+    tools.map((t) => ({
+      params: { lang, tool: t.slug },
+      props: { locale: lang, toolKey: t.key },
+    }))
+  );
+}
+
+const { locale, toolKey } = Astro.props;
+---
+
+<ToolPage locale={locale} toolKey={toolKey} />
